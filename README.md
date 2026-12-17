@@ -22,7 +22,17 @@ npm run serve        # builds, then serves dist/ at http://localhost:8080
 | `src/assets/main.js` | Open/closed status and the booking form |
 | `build.mjs` | Page templates, the forest illustration, sitemap and structured data |
 
+Two optional settings for `npm run build`: `PREVIEW=1` marks a draft (adds `noindex` and blocks crawlers in `robots.txt`), and `BASE_PATH=/folder` fixes the 404 page's links when the site lives in a sub-folder.
+
 To show a price, set `"price": 3800` on a menu item. Items without a price show no number, and the menu page tells guests to ask their server.
+
+## Preview on GitHub Pages
+
+`.github/workflows/pages.yml` rebuilds the site and publishes it to **https://dadaryane-cmd.github.io/antar-gastrobar/** every time `main` changes. To turn it on, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions** (this is a one-time step). To publish again without a change, open **Actions → Publish preview to GitHub Pages → Run workflow**.
+
+The preview is a draft. It is built with `PREVIEW=1`, which tells search engines not to index it, so the unconfirmed facts don't end up on Google before the real domain is live.
+
+All links between pages are relative, so the site also works when opened straight from the files: double-click `dist/index.html`.
 
 ## Pages
 

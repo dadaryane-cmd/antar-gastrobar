@@ -19,6 +19,14 @@ const esc = (s = "") =>
 const fill = (s, vars) => String(s).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
 const hours = { open: site.hours.open, close: site.hours.close };
 const pagePath = (lang, page) => `/${lang}/${page === "home" ? "" : page + ".html"}`;
+// Links between pages are relative, so the site works from any folder (GitHub Pages, a USB stick, a double-click).
+// Language pages live one folder down, so they reach each other through "../".
+const link = (lang, page) => `../${lang}/${page === "home" ? "index.html" : page + ".html"}`;
+// The 404 page can be served at any depth, so it uses absolute links under BASE_PATH (e.g. "/antar-gastrobar").
+const BASE_PATH = (process.env.BASE_PATH || "").replace(/\/$/, "");
+// PREVIEW=1 marks a draft deployment: search engines are asked not to index it.
+const PREVIEW = process.env.PREVIEW === "1";
+const robotsMeta = PREVIEW ? '\n<meta name="robots" content="noindex, nofollow">' : "";
 const fmtPrice = (n, cur) => `${n.toLocaleString("ru-RU").replace(/\u00a0/g, "\u202f")}\u00a0${cur}`;
 
 // Small deterministic random so the forest looks the same on every build.
@@ -90,7 +98,7 @@ function head(lang, page, title, description) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+<meta name="description" content="${esc(description)}">${robotsMeta}
 <link rel="canonical" href="${base}${pagePath(lang, page)}">
 ${alternates}
 <link rel="alternate" hreflang="x-default" href="${base}${pagePath("en", page)}">
@@ -102,12 +110,12 @@ ${alternates}
 <meta property="og:url" content="${base}${pagePath(lang, page)}">
 <meta property="og:image" content="${base}/assets/og.png">
 <meta property="og:locale" content="${{ ru: "ru_RU", en: "en_US", hy: "hy_AM" }[lang]}">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
-<link rel="stylesheet" href="/assets/styles.css">
-<script src="/assets/main.js" defer></script>
+<link rel="stylesheet" href="../assets/styles.css">
+<script src="../assets/main.js" defer></script>
 </head>`;
 }
 
@@ -116,15 +124,15 @@ function header(lang, page) {
   const switcher = LANGS.map((l) =>
     l === lang
       ? `<li><span aria-current="true" lang="${l}">${t[l].langShort}</span></li>`
-      : `<li><a href="${pagePath(l, page)}" hreflang="${l}" lang="${l}" title="${esc(t[l].langName)}">${t[l].langShort}</a></li>`
+      : `<li><a href="${link(l, page)}" hreflang="${l}" lang="${l}" title="${esc(t[l].langName)}">${t[l].langShort}</a></li>`
   ).join("");
-  const home = pagePath(lang, "home");
+  const home = link(lang, "home");
   const anchor = (id) => (page === "home" ? `#${id}` : `${home}#${id}`);
   return `<a class="skip" href="#main">${esc(s.nav.skip)}</a>
 <header class="site-header">
   <a class="brand" href="${home}" aria-label="${esc(site.name)}, ${esc(s.nav.home)}">${emblem()}<span>Antar</span></a>
   <nav class="site-nav" aria-label="Main">
-    <a href="${pagePath(lang, "menu")}"${page === "menu" ? ' aria-current="page"' : ""}>${esc(s.nav.menu)}</a>
+    <a href="${link(lang, "menu")}"${page === "menu" ? ' aria-current="page"' : ""}>${esc(s.nav.menu)}</a>
     <a href="${anchor("book")}">${esc(s.nav.book)}</a>
     <a href="${anchor("visit")}">${esc(s.nav.visit)}</a>
   </nav>
@@ -142,7 +150,7 @@ function footer(lang) {
 </footer>
 <div class="action-bar" aria-hidden="false">
   <a class="btn btn--ghost" href="tel:${site.phone}">${icon.phone}${esc(s.nav.call)}</a>
-  <a class="btn" href="${pagePath(lang, "home")}#book">${esc(s.nav.book)}</a>
+  <a class="btn" href="${link(lang, "home")}#book">${esc(s.nav.book)}</a>
 </div>`;
 }
 
@@ -227,7 +235,7 @@ ${header(lang, "home")}
         <p class="hero__lede">${esc(s.hero.lede)}</p>
         <div class="hero__actions">
           <a class="btn" href="#book">${esc(s.hero.book)}</a>
-          <a class="btn btn--ghost" href="${pagePath(lang, "menu")}">${esc(s.hero.menu)}</a>
+          <a class="btn btn--ghost" href="${link(lang, "menu")}">${esc(s.hero.menu)}</a>
         </div>
       </div>
       <div class="hero__facts">
@@ -250,7 +258,7 @@ ${header(lang, "home")}
     <div class="offer__grid">
       ${["bar", "kitchen", "day"].map((k) => `<div class="offer__item"><h3>${esc(s.offer[k].title)}</h3><p>${esc(s.offer[k].body)}</p></div>`).join("\n      ")}
     </div>
-    <p><a class="text-link" href="${pagePath(lang, "menu")}">${esc(s.offer.cta)}</a></p>
+    <p><a class="text-link" href="${link(lang, "menu")}">${esc(s.offer.cta)}</a></p>
   </section>
 
   <section class="reviews" aria-labelledby="reviews-title">
@@ -337,7 +345,7 @@ ${header(lang, "menu")}
   ${sections}
   <div class="menu__outro">
     <p>${esc(s.menuPage.allergy)}</p>
-    <a class="btn" href="${pagePath(lang, "home")}#book">${esc(s.menuPage.bookCta)}</a>
+    <a class="btn" href="${link(lang, "home")}#book">${esc(s.menuPage.bookCta)}</a>
   </div>
 </main>
 ${footer(lang)}
@@ -347,7 +355,7 @@ ${footer(lang)}
 }
 
 function notFoundPage() {
-  const blocks = LANGS.map((l) => `<div class="nf__block" lang="${l}"><h2>${esc(t[l].notFound.title)}</h2><p>${esc(t[l].notFound.body)}</p><p><a class="text-link" href="/${l}/">${esc(t[l].notFound.cta)}</a></p></div>`).join("\n  ");
+  const blocks = LANGS.map((l) => `<div class="nf__block" lang="${l}"><h2>${esc(t[l].notFound.title)}</h2><p>${esc(t[l].notFound.body)}</p><p><a class="text-link" href="${BASE_PATH}/${l}/">${esc(t[l].notFound.cta)}</a></p></div>`).join("\n  ");
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -355,9 +363,9 @@ function notFoundPage() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t.en.meta.notFoundTitle)}</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${BASE_PATH}/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${FONTS}">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="${BASE_PATH}/assets/styles.css">
 </head>
 <body class="page page--nf">
 <main id="main" class="nf">
@@ -377,12 +385,12 @@ function rootPage() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(site.name)}</title>
-<meta name="description" content="${esc(t.en.meta.description)}">
+<meta name="description" content="${esc(t.en.meta.description)}">${robotsMeta}
 <link rel="canonical" href="${base}/">
 ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${base}/${l}/">`).join("\n")}
 <link rel="alternate" hreflang="x-default" href="${base}/en/">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
 <script>
 (function () {
   var langs = (navigator.languages || [navigator.language || "en"]).map(function (l) { return l.toLowerCase(); });
@@ -392,7 +400,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${base}/${l}/">`
     if (/^(ru|uk|be|kk)/.test(langs[i])) { pick = "ru"; break; }
     if (langs[i].indexOf("en") === 0) { pick = "en"; break; }
   }
-  location.replace("/" + pick + "/");
+  location.replace(pick + (location.protocol === "file:" ? "/index.html" : "/"));
 })();
 </script>
 </head>
@@ -400,7 +408,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${base}/${l}/">`
 <main class="nf">
   ${emblem("nf__emblem")}
   <h1>Antar Gastrobar</h1>
-  <p>${LANGS.map((l) => `<a class="text-link" href="/${l}/" hreflang="${l}" lang="${l}">${t[l].langName}</a>`).join(" ")}</p>
+  <p>${LANGS.map((l) => `<a class="text-link" href="${l}/index.html" hreflang="${l}" lang="${l}">${t[l].langName}</a>`).join(" ")}</p>
 </main>
 </body>
 </html>
@@ -437,5 +445,7 @@ for (const l of LANGS) {
 writeFileSync(join(out, "index.html"), rootPage());
 writeFileSync(join(out, "404.html"), notFoundPage());
 writeFileSync(join(out, "sitemap.xml"), sitemap());
-writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
-console.log(`Built ${LANGS.length * 2 + 2} pages into dist/`);
+writeFileSync(join(out, "robots.txt"), PREVIEW
+  ? "User-agent: *\nDisallow: /\n"
+  : `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
+console.log(`Built ${LANGS.length * 2 + 2} pages into dist/${PREVIEW ? " (preview: not indexed)" : ""}${BASE_PATH ? `, 404 links under ${BASE_PATH}/` : ""}`);

@@ -10,8 +10,8 @@
 <link rel="alternate" hreflang="en" href="https://antargastrobar.am/en/">
 <link rel="alternate" hreflang="hy" href="https://antargastrobar.am/hy/">
 <link rel="alternate" hreflang="x-default" href="https://antargastrobar.am/en/">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
 <script>
 (function () {
   var langs = (navigator.languages || [navigator.language || "en"]).map(function (l) { return l.toLowerCase(); });
@@ -21,7 +21,7 @@
     if (/^(ru|uk|be|kk)/.test(langs[i])) { pick = "ru"; break; }
     if (langs[i].indexOf("en") === 0) { pick = "en"; break; }
   }
-  location.replace("/" + pick + "/");
+  location.replace(pick + (location.protocol === "file:" ? "/index.html" : "/"));
 })();
 </script>
 </head>
@@ -34,7 +34,7 @@
 <polygon fill="currentColor" opacity=".7" points="22.5,15 25,20 24,20 26,25 23,25 23,28 22,28 22,25 19,25 21,20 20,20"/>
 </svg>
   <h1>Antar Gastrobar</h1>
-  <p><a class="text-link" href="/ru/" hreflang="ru" lang="ru">Русский</a> <a class="text-link" href="/en/" hreflang="en" lang="en">English</a> <a class="text-link" href="/hy/" hreflang="hy" lang="hy">Հայերեն</a></p>
+  <p><a class="text-link" href="ru/index.html" hreflang="ru" lang="ru">Русский</a> <a class="text-link" href="en/index.html" hreflang="en" lang="en">English</a> <a class="text-link" href="hy/index.html" hreflang="hy" lang="hy">Հայերեն</a></p>
 </main>
 </body>
 </html>
