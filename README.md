@@ -59,7 +59,8 @@ The site uses the best public information available in December 2026. These item
 7. **Reviews.** The two quotes are public Yandex Maps reviews. Get the bar's OK before featuring them, and update the 4.7 / 12 ratings figure as it changes.
 8. **Domain.** `siteUrl` is a placeholder (`https://antargastrobar.am`). Register the real domain and set it, because canonical links, the sitemap and structured data use it.
 9. **Legal name.** The footer shows "Antar bar LLC" / ООО «Антар бар» / «Անտառ բար» ՍՊԸ. Check the Armenian form.
-10. **Armenian text.** Have a native speaker proofread `src/i18n/hy.json` and the Armenian lines in `menu.json`.
+10. **Payment methods.** The footer and structured data list them only once `paymentAccepted` in `site.json` is filled in (for example cash, ArCa, Visa, Mastercard, Idram).
+11. **Armenian text.** Have a native speaker proofread `src/i18n/hy.json` and the Armenian lines in `menu.json`.
 
 ## Launch checklist
 

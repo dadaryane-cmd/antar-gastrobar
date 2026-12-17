@@ -81,6 +81,8 @@ const emblem = (cls = "emblem") => `<svg class="${cls}" viewBox="0 0 32 32" aria
 
 const icon = {
   phone: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>`,
+  whatsapp: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>`,
+  threads: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.7 11.1c-.1 0-.2-.1-.3-.1-.2-3-1.8-4.7-4.6-4.7-1.7 0-3.1.7-3.9 2l1.5 1c.6-.9 1.6-1.1 2.4-1.1 1 0 1.7.3 2.2.9.3.4.6 1 .7 1.7a12.7 12.7 0 0 0-2.8-.1c-2.8.2-4.6 1.8-4.5 4.1.1 1.1.6 2.1 1.5 2.7.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.8 1-1.8 1.1-3 .7.4 1.2 1 1.5 1.7.5 1.2.5 3.1-1 4.6-1.3 1.3-2.9 1.9-5.3 1.9-2.7 0-4.7-.9-6-2.6-1.3-1.6-1.9-3.9-2-6.8.1-2.9.7-5.2 2-6.8 1.3-1.7 3.3-2.5 6-2.6 2.7 0 4.8.9 6.1 2.6.7.8 1.2 1.9 1.5 3.1l1.8-.5a10 10 0 0 0-1.8-3.8C17.2 1.9 14.6.8 11.3.8 8 .8 5.5 1.9 3.8 4 2.3 5.9 1.5 8.6 1.5 12s.8 6.1 2.3 8c1.7 2.1 4.2 3.2 7.5 3.2 2.9 0 5-.8 6.7-2.5 2.3-2.3 2.2-5.1 1.4-6.9a5 5 0 0 0-2.7-2.7zm-4.8 4.6c-1.2.1-2.4-.5-2.5-1.5 0-.8.6-1.7 2.5-1.8h.7c.7 0 1.4.1 2 .2-.2 2.4-1.4 3-2.7 3.1z"/></svg>`,
   insta: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.1 16 2c-1.6-.1-6.4-.1-8 0-1.6.1-3 .4-4.2 1.6S2.1 6.4 2 8c-.1 1.6-.1 6.4 0 8 .1 1.6.4 3 1.6 4.2S6.4 21.9 8 22c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2.1 9.8a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.3-.4-5.8s-.1-4.6.4-5.9a3.3 3.3 0 0 1 1.9-1.9c1.3-.5 4.3-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.3.4 5.9s.1 4.5-.4 5.8z"/></svg>`,
 };
 
@@ -143,12 +145,48 @@ function header(lang, page) {
 
 function footer(lang) {
   const s = t[lang];
+  const f = s.footer;
+  const yandexName = lang === "ru" ? "Яндекс Картах" : site.rating.source;
+  const addressLines = [lang, ...LANGS.filter((l) => l !== lang && l !== "en")].map((l, i) =>
+    `<span lang="${l}"${i ? ' class="footer__alt"' : ""}>${esc(site.address.street[l])}, ${esc(site.address.city[l])}</span>`).join("");
+  const payments = site.paymentAccepted?.length
+    ? `<li>${esc(fill(f.payments, { list: site.paymentAccepted.join(", ") }))}</li>` : "";
   return `<footer class="site-footer">
-  <div class="footer__brand">${emblem()}<p><strong>Antar Gastrobar</strong><br>${esc(site.address.street[lang])}, ${esc(site.address.city[lang])}<br>${esc(fill(s.status.daily, hours))}</p></div>
-  <p class="footer__links"><a href="tel:${site.phone}">${esc(site.phoneDisplay)}</a><a href="${site.links.instagram}" rel="noopener">${icon.insta}<span>@antar_gastrobar_yvn</span></a></p>
-  <p class="footer__legal">© ${new Date().getFullYear()} ${esc(s.footer.legal)}. ${esc(s.footer.drink)}</p>
+  <div class="footer__col footer__brand">
+    ${emblem()}
+    <p class="footer__name">Antar Gastrobar</p>
+    <p>${esc(f.tagline)}</p>
+    <p class="footer__rating"><a href="${site.links.yandex}reviews/" rel="noopener"><strong>${site.rating.value}</strong> ${esc(fill(f.rating, { value: "", source: yandexName, count: site.rating.count }).replace(/^\s+/, ""))}</a></p>
+  </div>
+  <div class="footer__col">
+    <h2>${esc(f.visitTitle)}</h2>
+    <address>${addressLines}</address>
+    <p>${esc(fill(s.status.daily, hours))}</p>
+    <p class="footer__maps">${esc(f.maps)}: <a href="${site.links.google}" rel="noopener">Google Maps</a>, <a href="${site.links.yandex}" rel="noopener">${lang === "ru" ? "Яндекс Карты" : "Yandex Maps"}</a>, <a href="${site.links.twogis}" rel="noopener">2GIS</a></p>
+  </div>
+  <div class="footer__col">
+    <h2>${esc(f.contactTitle)}</h2>
+    <ul class="footer__contact">
+      <li><a href="tel:${site.phone}">${icon.phone}<span>${esc(site.phoneDisplay)}</span></a></li>
+      <li><a href="https://wa.me/${site.whatsapp}" rel="noopener">${icon.whatsapp}<span>${esc(f.whatsapp)}</span></a></li>
+      <li><a href="${site.links.instagram}" rel="noopener">${icon.insta}<span>@antar_gastrobar_yvn</span></a></li>
+      <li><a href="${site.links.threads}" rel="noopener">${icon.threads}<span>Threads</span></a></li>
+    </ul>
+  </div>
+  <div class="footer__col">
+    <h2>${esc(f.trustTitle)}</h2>
+    <ul class="footer__notes">
+      <li>${esc(f.booking)}</li>
+      <li>${esc(f.privacy)}</li>
+      <li>${esc(f.coffee)}</li>
+      <li>${esc(f.englishMenu)}</li>
+      ${payments}
+      <li class="footer__adult"><span class="footer__badge" aria-hidden="true">18+</span>${esc(f.drink)}</li>
+    </ul>
+  </div>
+  <p class="footer__legal">© ${new Date().getFullYear()} ${esc(fill(f.company, { legal: f.legal }))}. ${esc(f.rights)}</p>
 </footer>
-<div class="action-bar" aria-hidden="false">
+<div class="action-bar">
   <a class="btn btn--ghost" href="tel:${site.phone}">${icon.phone}${esc(s.nav.call)}</a>
   <a class="btn" href="${link(lang, "home")}#book">${esc(s.nav.book)}</a>
 </div>`;
@@ -186,6 +224,7 @@ function jsonLd(lang) {
     acceptsReservations: true,
     hasMenu: `${base}${pagePath(lang, "menu")}`,
     currenciesAccepted: "AMD",
+    ...(site.paymentAccepted?.length ? { paymentAccepted: site.paymentAccepted.join(", ") } : {}),
     sameAs: [site.links.instagram, site.links.threads, site.links.yandex, site.links.twogis],
   };
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
