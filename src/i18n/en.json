@@ -1,0 +1,123 @@
+{
+  "lang": "en",
+  "langName": "English",
+  "langShort": "EN",
+  "meta": {
+    "title": "Antar Gastrobar: cocktails, kitchen and lounge on Zakyan St, Yerevan",
+    "description": "Signature cocktails, a kitchen with fire and Armenian wines in central Yerevan. Zakyan St 6/36, open daily 12:00–00:00. Book a table on WhatsApp or by phone.",
+    "menuTitle": "Menu | Antar Gastrobar, Yerevan",
+    "menuDescription": "Kitchen, bar, breakfast and coffee at Antar Gastrobar on Zakyan St in central Yerevan.",
+    "notFoundTitle": "Page not found | Antar Gastrobar"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "book": "Book a table",
+    "visit": "How to find us",
+    "call": "Call",
+    "home": "Home",
+    "language": "Language"
+  },
+  "status": {
+    "open": "Open now, until {close}",
+    "closed": "Closed now, we open at {open}",
+    "daily": "Every day, {open}–{close}"
+  },
+  "hero": {
+    "descriptor": "Lounge, cocktails, gastronomy",
+    "lede": "A bar where the evening is only beginning. Signature cocktails, a kitchen with fire and Armenian wine in the centre of Yerevan.",
+    "book": "Book a table",
+    "menu": "See the menu"
+  },
+  "forest": {
+    "title": "Meet you in the forest",
+    "pun": "Հանդիպում ենք Անտառում",
+    "translation": "“See you at Antar”, which in Armenian also means “see you in the forest”.",
+    "body": "Antar (անտառ) is the Armenian word for forest. Ours is made of dark wood and warm gold light rather than trees, and it is easier to find: Zakyan 6/36, a few minutes from Republic Square. Save the address, so your date ends up at the bar and not among the pines."
+  },
+  "offer": {
+    "title": "What we pour and cook",
+    "bar": {
+      "title": "At the bar",
+      "body": "Signature cocktails from our bartenders, shots served under smoke, and Armenian wines by the glass."
+    },
+    "kitchen": {
+      "title": "In the kitchen",
+      "body": "Our Caesar, juicy ribs from the fire, chicken with grilled vegetables, wok, pasta, and sets to share."
+    },
+    "day": {
+      "title": "During the day",
+      "body": "Breakfast and Segafredo coffee for a slower start, from the moment we open."
+    },
+    "cta": "Open the menu"
+  },
+  "reviews": {
+    "title": "What guests say",
+    "rating": "{value} on {source}, from {count} ratings",
+    "translated": "Translated from Russian",
+    "quotes": [
+      {
+        "text": "Cocktails are a bomb, the food is excellent, the staff are pleasant, the prices are excellent.",
+        "author": "Ar B.",
+        "source": "Yandex Maps"
+      },
+      {
+        "text": "The bartenders work mixology like alchemists, turning every drink into a work of art.",
+        "author": "Olga Ch.",
+        "source": "Yandex Maps"
+      }
+    ]
+  },
+  "groups": {
+    "title": "Bring everyone",
+    "body": "Birthdays, team evenings, a long table of friends. We put together sharing sets and drinks for groups. Tell us the date and how many of you there are, and we'll plan the table.",
+    "cta": "Ask about a group booking"
+  },
+  "book": {
+    "title": "Book a table",
+    "intro": "Fill this in and we'll open WhatsApp with your request ready to send. We confirm every booking by message.",
+    "name": "Your name",
+    "phone": "Phone",
+    "date": "Date",
+    "time": "Time",
+    "guests": "Guests",
+    "comment": "Anything we should know?",
+    "commentHint": "Optional. A birthday, a high chair, a quiet corner.",
+    "submit": "Send on WhatsApp",
+    "or": "Prefer to talk?",
+    "callUs": "Call {phone}",
+    "sent": "WhatsApp is open with your request. Press send there, and we'll confirm your table.",
+    "errorRequired": "Fill in your name, phone, date and time to send the request.",
+    "errorTime": "We're open {open}–{close}. Pick a time in those hours.",
+    "message": "Hello! I'd like to book a table at Antar Gastrobar.\nName: {name}\nPhone: {phone}\nDate: {date}\nTime: {time}\nGuests: {guests}{comment}",
+    "messageComment": "\nComment: {comment}"
+  },
+  "visit": {
+    "title": "How to find us",
+    "address": "Address",
+    "landmark": "Central Yerevan (Kentron), a few minutes' walk from Republic Square metro.",
+    "hours": "Hours",
+    "contact": "Phone",
+    "routes": "Get directions",
+    "mapTitle": "Map showing Antar Gastrobar on Zakyan Street, Yerevan"
+  },
+  "footer": {
+    "follow": "Instagram",
+    "legal": "Antar bar LLC",
+    "drink": "Please drink responsibly. Alcohol is served to guests 18 and over."
+  },
+  "menuPage": {
+    "title": "Menu",
+    "intro": "A short guide to what we cook and pour.",
+    "signature": "Signature",
+    "pricesSoon": "Ask your server for prices and the full menu.",
+    "currency": "AMD",
+    "allergy": "Tell your server about any allergies before you order.",
+    "bookCta": "Book a table"
+  },
+  "notFound": {
+    "title": "Lost in the forest?",
+    "body": "This page doesn't exist, or it has moved. The bar is still at Zakyan 6/36.",
+    "cta": "Back to the home page"
+  }
+}

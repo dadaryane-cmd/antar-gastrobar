@@ -1,0 +1,208 @@
+{
+  "_comment": "Only dishes and drinks the bar has shown in public posts. Prices are not public yet: set \"price\" to a number in AMD (e.g. 3800) and it will appear on the site. Replace this list with the full menu from the owner.",
+  "sections": [
+    {
+      "id": "kitchen",
+      "title": {
+        "en": "Kitchen",
+        "ru": "Кухня",
+        "hy": "Խոհանոց"
+      },
+      "items": [
+        {
+          "name": {
+            "en": "Caesar salad",
+            "ru": "Салат «Цезарь»",
+            "hy": "«Կեսար» աղցան"
+          },
+          "desc": {
+            "en": "The Caesar our guests come back for.",
+            "ru": "Тот самый «Цезарь».",
+            "hy": "Այն նույն «Կեսարը», որի համար վերադառնում են։"
+          },
+          "signature": true,
+          "price": null
+        },
+        {
+          "name": {
+            "en": "Ribs",
+            "ru": "Рёбрышки",
+            "hy": "Կողիկներ"
+          },
+          "desc": {
+            "en": "Juicy ribs from the fire.",
+            "ru": "Сочные рёбрышки с огня.",
+            "hy": "Հյութալի կողիկներ՝ կրակից։"
+          },
+          "signature": true,
+          "price": null
+        },
+        {
+          "name": {
+            "en": "Chicken fillet with grilled vegetables",
+            "ru": "Куриное филе с овощами гриль",
+            "hy": "Հավի ֆիլե գրիլ բանջարեղենով"
+          },
+          "desc": {
+            "en": "",
+            "ru": "",
+            "hy": ""
+          },
+          "price": null
+        },
+        {
+          "name": {
+            "en": "Wok",
+            "ru": "Вок",
+            "hy": "Վոկ"
+          },
+          "desc": {
+            "en": "",
+            "ru": "",
+            "hy": ""
+          },
+          "price": null
+        },
+        {
+          "name": {
+            "en": "Shrimp salad",
+            "ru": "Салат с креветками",
+            "hy": "Ծովախեցգետնով աղցան"
+          },
+          "desc": {
+            "en": "",
+            "ru": "",
+            "hy": ""
+          },
+          "price": null
+        },
+        {
+          "name": {
+            "en": "Pasta",
+            "ru": "Паста",
+            "hy": "Պաստա"
+          },
+          "desc": {
+            "en": "",
+            "ru": "",
+            "hy": ""
+          },
+          "price": null
+        },
+        {
+          "name": {
+            "en": "Sharing sets",
+            "ru": "Сеты для компании",
+            "hy": "Սեթեր ընկերների համար"
+          },
+          "desc": {
+            "en": "Snacks for the whole table, made for groups.",
+            "ru": "Закуски на весь стол, для большой компании.",
+            "hy": "Խորտիկներ ամբողջ սեղանի համար՝ մեծ ընկերախմբի համար։"
+          },
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "bar",
+      "title": {
+        "en": "Bar",
+        "ru": "Бар",
+        "hy": "Բար"
+      },
+      "items": [
+        {
+          "name": {
+            "en": "Signature cocktails",
+            "ru": "Авторские коктейли",
+            "hy": "Հեղինակային կոկտեյլներ"
+          },
+          "desc": {
+            "en": "Our bartenders' own recipes. Ask them what to try.",
+            "ru": "Рецепты наших барменов. Спросите, что попробовать.",
+            "hy": "Մեր բարմենների բաղադրատոմսերը։ Հարցրեք նրանց՝ ինչ փորձել։"
+          },
+          "signature": true,
+          "price": null
+        },
+        {
+          "name": {
+            "en": "Strawberry cocktail",
+            "ru": "Клубничный коктейль",
+            "hy": "Ելակով կոկտեյլ"
+          },
+          "desc": {
+            "en": "",
+            "ru": "",
+            "hy": ""
+          },
+          "price": null
+        },
+        {
+          "name": {
+            "en": "Smoked signature shots",
+            "ru": "Авторские шоты с дымом",
+            "hy": "Հեղինակային շոթեր ծխով"
+          },
+          "desc": {
+            "en": "Served under smoke.",
+            "ru": "Подаются в дыму.",
+            "hy": "Մատուցվում են ծխի մեջ։"
+          },
+          "signature": true,
+          "price": null
+        },
+        {
+          "name": {
+            "en": "Armenian wines",
+            "ru": "Армянские вина",
+            "hy": "Հայկական գինիներ"
+          },
+          "desc": {
+            "en": "Local wines by the glass and bottle.",
+            "ru": "Местные вина бокалами и бутылками.",
+            "hy": "Տեղական գինիներ՝ բաժակով և շշով։"
+          },
+          "price": null
+        }
+      ]
+    },
+    {
+      "id": "day",
+      "title": {
+        "en": "Breakfast and coffee",
+        "ru": "Завтраки и кофе",
+        "hy": "Նախաճաշ և սուրճ"
+      },
+      "items": [
+        {
+          "name": {
+            "en": "Breakfast",
+            "ru": "Завтраки",
+            "hy": "Նախաճաշ"
+          },
+          "desc": {
+            "en": "",
+            "ru": "",
+            "hy": ""
+          },
+          "price": null
+        },
+        {
+          "name": {
+            "en": "Segafredo coffee",
+            "ru": "Кофе Segafredo",
+            "hy": "Segafredo սուրճ"
+          },
+          "desc": {
+            "en": "Espresso drinks made with Segafredo Zanetti.",
+            "ru": "Кофейные напитки на Segafredo Zanetti.",
+            "hy": "Էսպրեսո ըմպելիքներ Segafredo Zanetti-ով։"
+          },
+          "price": null
+        }
+      ]
+    }
+  ]
+}
