@@ -8,7 +8,9 @@
   --gold-dim: #b99d4a;
   --cream: #f5e7d3;
   --wood: #8d6e4b;
-  --wine: #8b1a1a;
+  --wine: #7a1f1f;
+  --wood-deep: #6b4f33;
+  --ink-muted: #3b4a40;
 
   --display: "Fira Sans Extra Condensed", "Noto Sans Armenian", "Arial Narrow", sans-serif;
   --body: "Literata", "Noto Serif Armenian", Georgia, serif;
@@ -164,7 +166,7 @@ main > section { padding: clamp(4rem, 9vw, 7.5rem) var(--gutter); }
 .section-title { font-size: var(--step-3); color: var(--gold); margin-bottom: 1.5rem; max-width: 18ch; }
 main > section > p, .forest__body { max-width: var(--measure); }
 
-.forest { background: var(--forest); }
+.forest { background: var(--cream); }
 .forest__pun {
   font-family: var(--display); font-stretch: 62.5%; font-weight: 700;
   font-size: clamp(2.6rem, 8vw, 6.5rem); line-height: 1; color: var(--cream);
@@ -173,14 +175,14 @@ main > section > p, .forest__body { max-width: var(--measure); }
 .page--home .forest .section-title { font-size: var(--step-1); }
 .forest__translation { font-style: italic; color: rgba(245, 231, 211, .8); margin-bottom: 2rem; }
 
-.offer { background: var(--canopy); }
+.offer { background: var(--forest); }
 .offer__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; margin: 1rem 0 2.5rem; }
 .offer__item { border-top: 2px solid var(--wood); padding-top: 1.25rem; }
 .offer__item h3 { font-size: var(--step-2); color: var(--cream); margin-bottom: .75rem; }
 .offer__item p { color: rgba(245, 231, 211, .86); }
 @media (max-width: 760px) { .offer__grid { grid-template-columns: 1fr; } }
 
-.reviews { background: var(--forest); }
+.reviews { background: var(--gold); }
 .reviews__rating { display: flex; align-items: baseline; gap: .75rem; font-family: var(--display); font-stretch: 75%; font-size: 1.3rem; margin-bottom: 2.5rem; }
 .reviews__rating a { color: rgba(245, 231, 211, .85); }
 .reviews__score { font-size: var(--step-4); font-weight: 800; color: var(--gold); line-height: 1; }
@@ -196,7 +198,7 @@ main > section > p, .forest__body { max-width: var(--measure); }
 .quote figcaption { font-family: var(--display); font-stretch: 75%; font-size: 1.15rem; color: var(--gold); }
 .quote__note { display: block; font-family: var(--body); font-size: var(--step--1); color: rgba(245, 231, 211, .65); }
 
-.groups { background: var(--canopy); border-top: 1px solid rgba(232, 204, 107, .14); }
+.groups { background: var(--wine); }
 
 /* Wide screens: put the short sections side by side instead of leaving half the page empty. */
 @media (min-width: 1000px) {
@@ -208,6 +210,36 @@ main > section > p, .forest__body { max-width: var(--measure); }
   .groups { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 5rem; align-items: start; }
   .groups .section-title { grid-row: 1 / span 2; }
 }
+
+/* ---------- light sections (cream and gold) ----------
+   Colour blocks alternate down the page so each section reads as its own room:
+   dark hero, cream story, green kitchen, gold reviews, wine groups, green booking, cream directions. */
+.on-light { color: var(--canopy); }
+.on-light .section-title { color: var(--forest); }
+.on-light a:hover { color: var(--wood-deep); }
+.on-light :focus-visible { outline-color: var(--forest); }
+.on-light .text-link { color: var(--forest); }
+.on-light .btn--ghost { color: var(--forest); border-color: var(--forest); }
+.on-light .btn--ghost:hover { background: var(--forest); color: var(--cream); }
+
+.forest .section-title { color: var(--wood-deep); }
+.forest .forest__pun { color: var(--forest); }
+.forest .forest__translation { color: var(--ink-muted); }
+
+.reviews .reviews__score { color: var(--canopy); }
+.reviews .reviews__rating a { color: var(--canopy); }
+.reviews .quote blockquote p::before, .reviews .quote blockquote p::after { color: var(--wine); }
+.reviews .quote figcaption { color: var(--canopy); font-weight: 700; }
+.reviews .quote__note { color: rgba(6, 38, 26, .7); }
+
+.groups p { color: var(--cream); }
+.groups .section-title, .groups .text-link { color: var(--gold); }
+.groups a:hover { color: #f3dc8a; }
+
+.on-light.visit dl > div { border-bottom-color: rgba(10, 61, 42, .18); }
+.on-light.visit dt, .on-light.visit .visit__routes-label, .on-light.visit dl dt { color: var(--wood-deep); }
+.on-light.visit dd span { color: var(--ink-muted); }
+.on-light.visit .visit__map { border-color: rgba(10, 61, 42, .35); }
 
 /* ---------- booking ---------- */
 .book { background: var(--forest); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2rem 5rem; }
@@ -240,7 +272,7 @@ textarea { resize: vertical; }
 }
 
 /* ---------- visit ---------- */
-.visit { background: var(--canopy); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2.5rem 4rem; align-items: start; }
+.visit { background: var(--cream); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2.5rem 4rem; align-items: start; }
 .visit dl { margin: 0 0 2rem; }
 .visit dl > div { padding: 1rem 0; border-bottom: 1px solid rgba(232, 204, 107, .16); }
 .visit dt { font-family: var(--display); font-stretch: 75%; color: var(--gold); font-size: 1.15rem; }
