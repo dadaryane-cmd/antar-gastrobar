@@ -246,7 +246,7 @@ ${header(lang, "home")}
     </div>
   </section>
 
-  <section class="forest" aria-labelledby="forest-title">
+  <section class="forest on-light" aria-labelledby="forest-title">
     <h2 id="forest-title" class="section-title">${esc(s.forest.title)}</h2>
     <p class="forest__pun" lang="hy">${esc(s.forest.pun)}</p>
     ${s.forest.translation ? `<p class="forest__translation">${esc(s.forest.translation)}</p>` : ""}
@@ -261,7 +261,7 @@ ${header(lang, "home")}
     <p><a class="text-link" href="${link(lang, "menu")}">${esc(s.offer.cta)}</a></p>
   </section>
 
-  <section class="reviews" aria-labelledby="reviews-title">
+  <section class="reviews on-light" aria-labelledby="reviews-title">
     <h2 id="reviews-title" class="section-title">${esc(s.reviews.title)}</h2>
     <p class="reviews__rating"><span class="reviews__score">${site.rating.value}</span> <a href="${site.links.yandex}reviews/" rel="noopener">${esc(fill(s.reviews.rating, { value: "★", source: lang === "ru" ? "Яндекс Картах" : site.rating.source, count: site.rating.count }))}</a></p>
     ${quotes}
@@ -293,7 +293,7 @@ ${header(lang, "home")}
     </form>
   </section>
 
-  <section class="visit" id="visit" aria-labelledby="visit-title">
+  <section class="visit on-light" id="visit" aria-labelledby="visit-title">
     <div class="visit__info">
       <h2 id="visit-title" class="section-title">${esc(s.visit.title)}</h2>
       <dl>
