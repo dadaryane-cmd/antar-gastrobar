@@ -1,0 +1,32 @@
+{
+  "_comment": "Business facts in one place. Items marked CONFIRM came from public listings that disagree or are incomplete; check them with the owner before launch.",
+  "siteUrl": "https://antargastrobar.am",
+  "_siteUrl_note": "CONFIRM: placeholder domain. Used for canonical, hreflang, sitemap and structured data.",
+  "name": "Antar Gastrobar",
+  "legalName": "Antar bar LLC",
+  "phone": "+37444877377",
+  "phoneDisplay": "+374 44 877 377",
+  "whatsapp": "37444877377",
+  "_whatsapp_note": "CONFIRM: assumed to be the same number as the phone. Booking requests are sent here.",
+  "address": {
+    "street": {
+      "en": "6/36 Zakyan St",
+      "ru": "ул. Закяна, 6/36",
+      "hy": "Զաքյան փ., 6/36"
+    },
+    "city": { "en": "Yerevan", "ru": "Ереван", "hy": "Երևան" },
+    "postalCode": "0002",
+    "_address_note": "CONFIRM: also seen as 36/6 Zakyan and 14 Khorenatsi St (Yandex). Postal code is an assumption for Kentron."
+  },
+  "geo": { "lat": 40.17756, "lng": 44.50722 },
+  "hours": { "open": "12:00", "close": "00:00", "days": "daily" },
+  "_hours_note": "CONFIRM: 12:00-00:00 daily on every listing, but breakfast was advertised on 4 Dec 2026.",
+  "links": {
+    "instagram": "https://www.instagram.com/antar_gastrobar_yvn/",
+    "threads": "https://www.threads.com/@antar_gastrobar_yvn",
+    "yandex": "https://yandex.com/maps/org/antar_gastrobar/39733531781/",
+    "twogis": "https://2gis.am/yerevan/firm/70000001118925712",
+    "google": "https://www.google.com/maps/search/?api=1&query=40.17756%2C44.50722"
+  },
+  "rating": { "value": "4.7", "count": 12, "source": "Yandex Maps", "asOf": "2026-12" }
+}
