@@ -24,8 +24,8 @@
     "daily": "Every day, {open}–{close}"
   },
   "hero": {
-    "descriptor": "Lounge, cocktails, gastronomy",
-    "lede": "A bar where the evening is only beginning. Signature cocktails, a kitchen with fire and Armenian wine in the centre of Yerevan.",
+    "slogan": "A bar where the evening is only beginning.",
+    "lede": "Lounge, cocktails and gastronomy in the centre of Yerevan: signature cocktails, a kitchen with fire and Armenian wine.",
     "book": "Book a table",
     "menu": "See the menu"
   },
@@ -68,11 +68,6 @@
       }
     ]
   },
-  "groups": {
-    "title": "Bring everyone",
-    "body": "Birthdays, team evenings, a long table of friends. We put together sharing sets and drinks for groups. Tell us the date and how many of you there are, and we'll plan the table.",
-    "cta": "Ask about a group booking"
-  },
   "book": {
     "title": "Book a table",
     "intro": "Fill this in and we'll open WhatsApp with your request ready to send. We confirm every booking by message.",
@@ -90,7 +85,8 @@
     "errorRequired": "Fill in your name, phone, date and time to send the request.",
     "errorTime": "We're open {open}–{close}. Pick a time in those hours.",
     "message": "Hello! I'd like to book a table at Antar Gastrobar.\nName: {name}\nPhone: {phone}\nDate: {date}\nTime: {time}\nGuests: {guests}{comment}",
-    "messageComment": "\nComment: {comment}"
+    "messageComment": "\nComment: {comment}",
+    "groups": "Coming with a big group? Say so in the comment and we'll put together sharing sets and drinks for the whole table."
   },
   "visit": {
     "title": "How to find us",

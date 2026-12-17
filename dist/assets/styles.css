@@ -104,7 +104,7 @@ p { margin: 0 0 1em; }
   min-height: min(78svh, 46rem);
   display: grid; place-items: center;
   background:
-    radial-gradient(ellipse 60% 55% at 50% 62%, rgba(232, 204, 107, .28), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 50% 62%, rgba(232, 204, 107, .14), transparent 70%),
     radial-gradient(ellipse 90% 70% at 50% 100%, var(--undergrowth), var(--canopy) 70%);
 }
 .hero__mark {
@@ -112,7 +112,7 @@ p { margin: 0 0 1em; }
   display: flex; flex-direction: column; align-items: center;
   margin-top: -6vh;
   color: var(--gold); text-transform: uppercase; text-align: center;
-  text-shadow: 0 0 60px rgba(232, 204, 107, .35);
+  text-shadow: 0 0 40px rgba(232, 204, 107, .15);
 }
 .hero__antar {
   font-size: clamp(6rem, 27vw, 24rem); font-weight: 800; line-height: .8; letter-spacing: .02em;
@@ -132,7 +132,8 @@ p { margin: 0 0 1em; }
   padding: 0 var(--gutter) clamp(3rem, 7vw, 5rem);
   margin-top: -1px;
 }
-.hero__descriptor { font-family: var(--display); font-stretch: 75%; font-size: var(--step-1); color: var(--gold); margin-bottom: .4rem; }
+.hero__slogan { font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: clamp(2rem, 2.6vw + 1rem, 3.25rem); line-height: 1.05; color: var(--gold); margin-bottom: 1rem; max-width: 16ch; }
+.hero__now { display: none; }
 .hero__lede { font-size: clamp(1.15rem, 1vw + .9rem, 1.4rem); max-width: 32rem; line-height: 1.5; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 .hero__facts { border-left: 1px solid rgba(232, 204, 107, .35); padding-left: 1.5rem; font-family: var(--display); font-stretch: 75%; font-size: 1.3rem; }
@@ -145,12 +146,16 @@ p { margin: 0 0 1em; }
 .status[data-state="closed"] .status__dot { background: #c98d6a; }
 
 @media (max-width: 760px) {
-  .hero__stage { min-height: 52svh; }
+  .hero__stage { min-height: 38svh; }
+  .hero__now { display: block; margin-bottom: 1rem; font-family: var(--display); font-stretch: 75%; font-size: 1.15rem; }
+  .hero__now p { margin: 0; }
+  .hero__now a { display: inline-block; padding: .55rem 0; text-decoration: none; color: rgba(245, 231, 211, .85); }
+  .hero__facts { display: none; }
+  .hero__floor { padding-bottom: 3rem; }
   .hero__mark { margin-top: 0; }
   .hero__antar { font-size: 31vw; }
   .hero__forest { height: 40%; }
   .hero__floor { grid-template-columns: 1fr; }
-  .hero__facts { border-left: 0; border-top: 1px solid rgba(232, 204, 107, .35); padding: 1.25rem 0 0; }
 }
 
 /* One orchestrated moment on load: the wordmark rises from behind the trees. */
@@ -182,7 +187,7 @@ main > section > p, .forest__body { max-width: var(--measure); }
 .offer__item p { color: rgba(245, 231, 211, .86); }
 @media (max-width: 760px) { .offer__grid { grid-template-columns: 1fr; } }
 
-.reviews { background: var(--gold); }
+.reviews { background: var(--wood-deep); }
 .reviews__rating { display: flex; align-items: baseline; gap: .75rem; font-family: var(--display); font-stretch: 75%; font-size: 1.3rem; margin-bottom: 2.5rem; }
 .reviews__rating a { color: rgba(245, 231, 211, .85); }
 .reviews__score { font-size: var(--step-4); font-weight: 800; color: var(--gold); line-height: 1; }
@@ -198,7 +203,6 @@ main > section > p, .forest__body { max-width: var(--measure); }
 .quote figcaption { font-family: var(--display); font-stretch: 75%; font-size: 1.15rem; color: var(--gold); }
 .quote__note { display: block; font-family: var(--body); font-size: var(--step--1); color: rgba(245, 231, 211, .65); }
 
-.groups { background: var(--wine); }
 
 /* Wide screens: put the short sections side by side instead of leaving half the page empty. */
 @media (min-width: 1000px) {
@@ -207,13 +211,12 @@ main > section > p, .forest__body { max-width: var(--measure); }
   .forest .forest__body { grid-column: 2; grid-row: 1 / span 3; align-self: end; margin: 0; }
   .reviews { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; }
   .reviews .section-title, .reviews__rating { grid-column: 1 / -1; }
-  .groups { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 5rem; align-items: start; }
-  .groups .section-title { grid-row: 1 / span 2; }
 }
 
 /* ---------- light sections (cream and gold) ----------
    Colour blocks alternate down the page so each section reads as its own room:
-   dark hero, cream story, green kitchen, gold reviews, wine groups, green booking, cream directions. */
+   dark hero, cream story, green kitchen, wood reviews, wine-red booking, cream directions.
+   Gold is kept for actions (buttons) and small accents, never a whole section. */
 .on-light { color: var(--canopy); }
 .on-light .section-title { color: var(--forest); }
 .on-light a:hover { color: var(--wood-deep); }
@@ -226,15 +229,7 @@ main > section > p, .forest__body { max-width: var(--measure); }
 .forest .forest__pun { color: var(--forest); }
 .forest .forest__translation { color: var(--ink-muted); }
 
-.reviews .reviews__score { color: var(--canopy); }
-.reviews .reviews__rating a { color: var(--canopy); }
-.reviews .quote blockquote p::before, .reviews .quote blockquote p::after { color: var(--wine); }
-.reviews .quote figcaption { color: var(--canopy); font-weight: 700; }
-.reviews .quote__note { color: rgba(6, 38, 26, .7); }
 
-.groups p { color: var(--cream); }
-.groups .section-title, .groups .text-link { color: var(--gold); }
-.groups a:hover { color: #f3dc8a; }
 
 .on-light.visit dl > div { border-bottom-color: rgba(10, 61, 42, .18); }
 .on-light.visit dt, .on-light.visit .visit__routes-label, .on-light.visit dl dt { color: var(--wood-deep); }
@@ -242,7 +237,7 @@ main > section > p, .forest__body { max-width: var(--measure); }
 .on-light.visit .visit__map { border-color: rgba(10, 61, 42, .35); }
 
 /* ---------- booking ---------- */
-.book { background: var(--forest); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2rem 5rem; }
+.book { background: var(--wine); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2rem 5rem; }
 .book__call a { color: var(--gold); font-weight: 600; }
 .book__form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; align-content: start; }
 .field { display: flex; flex-direction: column; gap: .4rem; }
@@ -368,3 +363,31 @@ textarea { resize: vertical; }
 .nf h2 { font-size: var(--step-2); color: var(--gold); margin-bottom: .5rem; }
 .nf__block { margin-bottom: 2.5rem; }
 .nf .text-link { margin-right: 1.25rem; }
+
+/* ---------- booking on wine red ---------- */
+.book input, .book select, .book textarea { background: rgba(20, 4, 4, .35); border-color: rgba(245, 231, 211, .35); }
+.book .hint { color: rgba(245, 231, 211, .75); }
+.book__groups { padding-left: 1rem; border-left: 2px solid var(--gold); }
+
+/* ---------- mobile action bar: call icon, menu, book ---------- */
+@media (max-width: 760px) {
+  .action-bar { grid-template-columns: 3rem 1fr 1.35fr; }
+  .action-bar--two { grid-template-columns: 3rem 1fr; }
+  .btn--icon { padding: 0; }
+  .btn--icon .icon { width: 1.3rem; height: 1.3rem; }
+}
+
+/* ---------- tap targets: at least 44px for anything you press ---------- */
+.brand, .header-call { min-height: 44px; }
+.header-call { min-width: 44px; justify-content: center; }
+.lang-switch a, .lang-switch span { min-height: 44px; min-width: 44px; display: grid; place-items: center; }
+.text-link, .hero__facts a, .book__call a, .visit dd a, .reviews__rating a { display: inline-block; padding-block: .6rem; }
+.btn--small { min-height: 44px; }
+.menu__tabs a { min-height: 44px; display: inline-flex; align-items: center; }
+.footer__rating a { min-height: 44px; }
+.footer__contact a { min-height: 44px; }
+.footer__contact li + li { margin-top: 0; }
+.footer__maps a { display: inline-block; padding-block: .55rem; }
+@media (max-width: 860px) { .site-header { gap: .75rem; } .lang-switch { gap: 0; } }
+
+.reviews .quote__note { color: rgba(245, 231, 211, .88); }

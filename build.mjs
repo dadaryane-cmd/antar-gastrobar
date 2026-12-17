@@ -9,7 +9,38 @@ const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
 const site = read("src/data/site.json");
 const menu = read("src/data/menu.json");
 const LANGS = ["ru", "en", "hy"]; // Russian first: it is the bar's current audience.
-const t = Object.fromEntries(LANGS.map((l) => [l, read(`src/i18n/${l}.json`)]));
+// Line-break hygiene: glue short words to the next word (and Armenian auxiliaries to the previous one)
+// so no line ends on "в", "с", "a", "the" or starts with a lone "է".
+const NB = "\u00a0";
+const SHORT = {
+  ru: /(^|[\s(«])(в|во|с|со|к|ко|у|о|об|и|а|но|на|не|ни|за|по|до|от|из|для|без|при|про|над|под|что|как|это|вы|мы|я)\s+/giu,
+  en: /(^|[\s(“])(a|an|the|to|of|in|at|on|by|for|and|or|no|is|we|our|your|it|as|&)\s+/giu,
+  hy: /(^|[\s(«])(և|ու|որ|ի|այն|մեր|ձեր|այս|չի|ոչ)\s+/giu,
+};
+function typo(lang, str) {
+  if (typeof str !== "string") return str;
+  let out = str.replace(SHORT[lang], (m, pre, w) => `${pre}${w}${NB}`).replace(SHORT[lang], (m, pre, w) => `${pre}${w}${NB}`);
+  out = out.replace(/ (—|–)/g, `${NB}$1`); // dash never starts a line
+  if (lang === "hy") out = out.replace(/ (է|են|ենք|եմ|ես|էր|էին)(?=[\s։,.!?]|$)/gu, `${NB}$1`);
+  return out;
+}
+const deepTypo = (lang, v) =>
+  typeof v === "string" ? typo(lang, v)
+  : Array.isArray(v) ? v.map((x) => deepTypo(lang, x))
+  : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deepTypo(lang, x)]))
+  : v;
+const t = Object.fromEntries(LANGS.map((l) => {
+  const raw = read(`src/i18n/${l}.json`);
+  // The WhatsApp message keeps plain spaces: it is text the guest sends, not page layout.
+  const { message, messageComment } = raw.book;
+  const out = deepTypo(l, raw);
+  Object.assign(out.book, { message, messageComment });
+  return [l, out];
+}));
+for (const sec of menu.sections) for (const it of sec.items) for (const l of LANGS) {
+  if (it.name?.[l]) it.name[l] = typo(l, it.name[l]);
+  if (it.desc?.[l]) it.desc[l] = typo(l, it.desc[l]);
+}
 const out = join(root, "dist");
 const base = site.siteUrl.replace(/\/$/, "");
 
@@ -143,7 +174,7 @@ function header(lang, page) {
 </header>`;
 }
 
-function footer(lang) {
+function footer(lang, page = "home") {
   const s = t[lang];
   const f = s.footer;
   const yandexName = lang === "ru" ? "Яндекс Картах" : site.rating.source;
@@ -186,10 +217,11 @@ function footer(lang) {
   </div>
   <p class="footer__legal">© ${new Date().getFullYear()} ${esc(fill(f.company, { legal: f.legal }))}. ${esc(f.rights)}</p>
 </footer>
-<div class="action-bar">
-  <a class="btn btn--ghost" href="tel:${site.phone}">${icon.phone}${esc(s.nav.call)}</a>
+<nav class="action-bar${page === "menu" ? " action-bar--two" : ""}" aria-label="${esc(s.nav.book)}">
+  <a class="btn btn--ghost btn--icon" href="tel:${site.phone}" aria-label="${esc(s.nav.call)} ${esc(site.phoneDisplay)}">${icon.phone}</a>
+  ${page === "menu" ? "" : `<a class="btn btn--ghost" href="${link(lang, "menu")}">${esc(s.nav.menu)}</a>`}
   <a class="btn" href="${link(lang, "home")}#book">${esc(s.nav.book)}</a>
-</div>`;
+</nav>`;
 }
 
 const statusLine = (lang) =>
@@ -270,7 +302,8 @@ ${header(lang, "home")}
     </div>
     <div class="hero__floor">
       <div class="hero__copy">
-        <p class="hero__descriptor">${esc(s.hero.descriptor)}</p>
+        <p class="hero__slogan">${esc(s.hero.slogan)}</p>
+        <div class="hero__now">${statusLine(lang)}<p><a href="#visit">${esc(site.address.street[lang])}</a></p></div>
         <p class="hero__lede">${esc(s.hero.lede)}</p>
         <div class="hero__actions">
           <a class="btn" href="#book">${esc(s.hero.book)}</a>
@@ -300,22 +333,17 @@ ${header(lang, "home")}
     <p><a class="text-link" href="${link(lang, "menu")}">${esc(s.offer.cta)}</a></p>
   </section>
 
-  <section class="reviews on-light" aria-labelledby="reviews-title">
+  <section class="reviews" aria-labelledby="reviews-title">
     <h2 id="reviews-title" class="section-title">${esc(s.reviews.title)}</h2>
     <p class="reviews__rating"><span class="reviews__score">${site.rating.value}</span> <a href="${site.links.yandex}reviews/" rel="noopener">${esc(fill(s.reviews.rating, { value: "★", source: lang === "ru" ? "Яндекс Картах" : site.rating.source, count: site.rating.count }))}</a></p>
     ${quotes}
-  </section>
-
-  <section class="groups" aria-labelledby="groups-title">
-    <h2 id="groups-title" class="section-title">${esc(s.groups.title)}</h2>
-    <p>${esc(s.groups.body)}</p>
-    <p><a class="text-link" href="#book" data-group-link>${esc(s.groups.cta)}</a></p>
   </section>
 
   <section class="book" id="book" aria-labelledby="book-title">
     <div class="book__intro">
       <h2 id="book-title" class="section-title">${esc(s.book.title)}</h2>
       <p>${esc(s.book.intro)}</p>
+      <p class="book__groups">${esc(s.book.groups)}</p>
       <p class="book__call">${esc(s.book.or)} <a href="tel:${site.phone}">${esc(fill(s.book.callUs, { phone: site.phoneDisplay }))}</a></p>
     </div>
     <form class="book__form" id="book-form" novalidate>
@@ -350,7 +378,7 @@ ${header(lang, "home")}
     <div class="visit__map"><iframe title="${esc(s.visit.mapTitle)}" src="${osm}" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
   </section>
 </main>
-${footer(lang)}
+${footer(lang, "home")}
 ${jsonLd(lang)}
 </body>
 </html>
@@ -387,7 +415,7 @@ ${header(lang, "menu")}
     <a class="btn" href="${link(lang, "home")}#book">${esc(s.menuPage.bookCta)}</a>
   </div>
 </main>
-${footer(lang)}
+${footer(lang, "menu")}
 </body>
 </html>
 `;
