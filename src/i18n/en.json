@@ -104,7 +104,21 @@
   "footer": {
     "follow": "Instagram",
     "legal": "Antar bar LLC",
-    "drink": "Please drink responsibly. Alcohol is served to guests 18 and over."
+    "drink": "Please drink responsibly. Alcohol is served to guests 18 and over.",
+    "tagline": "Lounge, cocktails, gastronomy in central Yerevan.",
+    "company": "Operated by {legal}",
+    "visitTitle": "Visit",
+    "contactTitle": "Contact",
+    "trustTitle": "Good to know",
+    "maps": "Find us on",
+    "rating": "{value} ★ on {source} from {count} guest ratings",
+    "whatsapp": "WhatsApp",
+    "booking": "Every booking is confirmed by a person, by message.",
+    "privacy": "This site doesn't store your booking details. Your request goes straight to our WhatsApp.",
+    "coffee": "We serve Segafredo Zanetti coffee.",
+    "englishMenu": "Menu available in English.",
+    "payments": "We accept: {list}.",
+    "rights": "All rights reserved."
   },
   "menuPage": {
     "title": "Menu",
