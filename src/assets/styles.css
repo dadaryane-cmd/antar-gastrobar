@@ -12,7 +12,8 @@
   --wood-deep: #6b4f33;
   --ink-muted: #3b4a40;
 
-  --display: "Fira Sans Extra Condensed", "Noto Sans Armenian", "Arial Narrow", sans-serif;
+  /* EB Garamond echoes the Roman capitals of the logo; Noto Serif Armenian is its Armenian partner. */
+  --display: "EB Garamond", "Noto Serif Armenian", Garamond, Georgia, serif;
   --body: "Literata", "Noto Serif Armenian", Georgia, serif;
 
   /* Type scale on a 4:3 ratio from an 18px base. */
@@ -43,7 +44,9 @@ img, svg, iframe { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { color: var(--gold); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; margin: 0; font-stretch: 75%; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; margin: 0; }
+/* Garamond defaults to old-style figures; phone numbers, hours and prices read better lining. */
+html { font-variant-numeric: lining-nums; }
 p { margin: 0 0 1em; }
 .icon { width: 1.1em; height: 1.1em; flex: none; }
 
@@ -59,15 +62,17 @@ p { margin: 0 0 1em; }
   min-height: 3rem; padding: 0.6rem 1.4rem;
   background: var(--gold); color: var(--canopy);
   border: 1.5px solid var(--gold); border-radius: 3px;
-  font-family: var(--display); font-weight: 700; font-size: 1.2rem; letter-spacing: 0.01em; font-stretch: 75%;
+  font-family: var(--display); font-weight: 600; font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase;
   text-decoration: none; cursor: pointer;
   transition: background-color .15s, color .15s;
 }
 .btn:hover { background: #f3dc8a; color: var(--canopy); }
 .btn--ghost { background: transparent; color: var(--gold); }
 .btn--ghost:hover { background: rgba(232, 204, 107, .12); color: var(--gold); }
-.btn--small { min-height: 2.5rem; padding: 0.35rem 1rem; font-size: 1.05rem; }
-.text-link { color: var(--gold); font-family: var(--display); font-size: 1.3rem; font-weight: 700; font-stretch: 75%; text-decoration-thickness: 1.5px; }
+.btn--small { min-height: 2.5rem; padding: 0.35rem 1rem; font-size: .95rem; }
+/* Armenian capitals are hard to scan in a row: Armenian labels keep their normal case. */
+:lang(hy) .btn { text-transform: none; letter-spacing: .02em; font-size: 1.1rem; }
+.text-link { color: var(--gold); font-family: var(--display); font-size: 1.3rem; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 
 /* ---------- header ---------- */
 .site-header {
@@ -77,7 +82,7 @@ p { margin: 0 0 1em; }
   background: color-mix(in srgb, var(--canopy) 92%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(232, 204, 107, .14);
-  font-family: var(--display); font-stretch: 75%;
+  font-family: var(--display);
 }
 .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
 .brand__mark { height: 2.2rem; width: auto; }
@@ -122,11 +127,11 @@ p { margin: 0 0 1em; }
   padding: clamp(1.25rem, 2.5vw, 2.5rem) var(--gutter) clamp(3rem, 7vw, 5rem);
   margin-top: -1px;
 }
-.hero__slogan { font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: clamp(2rem, 2.6vw + 1rem, 3.25rem); line-height: 1.05; color: var(--gold); margin-bottom: 1rem; max-width: 16ch; }
+.hero__slogan { font-family: var(--display); font-weight: 600; font-size: clamp(2.2rem, 2.8vw + 1rem, 3.6rem); line-height: 1.05; color: var(--gold); margin-bottom: 1rem; max-width: 17ch; }
 .hero__now { display: none; }
 .hero__lede { font-size: clamp(1.15rem, 1vw + .9rem, 1.4rem); max-width: 32rem; line-height: 1.5; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
-.hero__facts { border-left: 1px solid rgba(232, 204, 107, .35); padding-left: 1.5rem; font-family: var(--display); font-stretch: 75%; font-size: 1.3rem; }
+.hero__facts { border-left: 1px solid rgba(232, 204, 107, .35); padding-left: 1.5rem; font-family: var(--display); font-size: 1.3rem; }
 .hero__facts p { margin: 0 0 .35rem; }
 .hero__facts a { text-decoration: none; }
 
@@ -137,7 +142,7 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 760px) {
   .hero__stage { min-height: 38svh; }
-  .hero__now { display: block; margin-bottom: 1rem; font-family: var(--display); font-stretch: 75%; font-size: 1.15rem; }
+  .hero__now { display: block; margin-bottom: 1rem; font-family: var(--display); font-size: 1.15rem; }
   .hero__now p { margin: 0; }
   .hero__now a { display: inline-block; padding: .55rem 0; text-decoration: none; color: rgba(245, 231, 211, .85); }
   .hero__facts { display: none; }
@@ -162,7 +167,7 @@ main > section > p, .forest__body { max-width: var(--measure); }
 
 .forest { background: var(--cream); }
 .forest__pun {
-  font-family: var(--display); font-stretch: 62.5%; font-weight: 700;
+  font-family: var(--display); font-stretch: 80%; font-weight: 700;
   font-size: clamp(2.6rem, 8vw, 6.5rem); line-height: 1; color: var(--cream);
   margin: 0 0 1rem; max-width: 14ch;
 }
@@ -186,9 +191,9 @@ figure { margin: 0; }
 @media (max-width: 760px) { .offer__grid { grid-template-columns: 1fr; } }
 
 .reviews { background: var(--wood-deep); }
-.reviews__rating { display: flex; align-items: baseline; gap: .75rem; font-family: var(--display); font-stretch: 75%; font-size: 1.3rem; margin-bottom: 2.5rem; }
+.reviews__rating { display: flex; align-items: baseline; gap: .75rem; font-family: var(--display); font-size: 1.3rem; margin-bottom: 2.5rem; }
 .reviews__rating a { color: rgba(245, 231, 211, .85); }
-.reviews__score { font-size: var(--step-4); font-weight: 800; color: var(--gold); line-height: 1; }
+.reviews__score { font-size: var(--step-4); font-weight: 600; color: var(--gold); line-height: 1; }
 .quote { margin: 0 0 2.5rem; max-width: 44rem; }
 .quote blockquote { margin: 0; }
 .quote blockquote p { font-size: clamp(1.35rem, 1.6vw + 1rem, 2rem); font-style: italic; line-height: 1.4; margin: 0 0 .75rem; }
@@ -198,7 +203,7 @@ figure { margin: 0; }
 :lang(ru) .quote blockquote p::after { content: "»"; }
 :lang(hy) .quote blockquote p::before { content: "«"; margin-left: -.6em; }
 :lang(hy) .quote blockquote p::after { content: "»"; }
-.quote figcaption { font-family: var(--display); font-stretch: 75%; font-size: 1.15rem; color: var(--gold); }
+.quote figcaption { font-family: var(--display); font-size: 1.15rem; color: var(--gold); }
 .quote__note { display: block; font-family: var(--body); font-size: var(--step--1); color: rgba(245, 231, 211, .65); }
 
 
@@ -247,7 +252,7 @@ figure { margin: 0; }
 .field--wide { grid-column: 1 / -1; }
 .field--pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .field--pair > div { display: flex; flex-direction: column; gap: .4rem; }
-label { font-family: var(--display); font-stretch: 75%; font-size: 1.15rem; color: var(--gold); }
+label { font-family: var(--display); font-size: 1.15rem; color: var(--gold); }
 input, select, textarea {
   width: 100%; min-height: 3rem; padding: .6rem .8rem;
   background: var(--canopy); color: var(--cream);
@@ -273,12 +278,12 @@ textarea { resize: vertical; }
 .visit { background: var(--cream); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2.5rem 4rem; align-items: start; }
 .visit dl { margin: 0 0 2rem; }
 .visit dl > div { padding: 1rem 0; border-bottom: 1px solid rgba(232, 204, 107, .16); }
-.visit dt { font-family: var(--display); font-stretch: 75%; color: var(--gold); font-size: 1.15rem; }
+.visit dt { font-family: var(--display); color: var(--gold); font-size: 1.15rem; }
 .visit dd { margin: .2rem 0 0; }
 .visit dd strong { display: block; font-weight: 600; font-size: 1.25rem; }
 .visit dd span { display: block; color: rgba(245, 231, 211, .8); }
 .visit__landmark { margin-top: .5rem; }
-.visit__routes-label { font-family: var(--display); font-stretch: 75%; color: var(--gold); font-size: 1.15rem; margin-bottom: .6rem; }
+.visit__routes-label { font-family: var(--display); color: var(--gold); font-size: 1.15rem; margin-bottom: .6rem; }
 .visit__routes { display: flex; flex-wrap: wrap; gap: .6rem; }
 .visit__map { position: relative; aspect-ratio: 4 / 3; border: 1px solid rgba(232, 204, 107, .3); border-radius: 3px; overflow: hidden; background: var(--undergrowth); }
 .visit__map iframe { width: 100%; height: 100%; border: 0; filter: saturate(.75) contrast(1.05); }
@@ -297,7 +302,7 @@ textarea { resize: vertical; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .footer__logo { width: 11rem; height: auto; margin-bottom: 1.25rem; }
 .footer__rating a { display: inline-block; margin-top: .4rem; padding: .4rem .75rem; border: 1px solid rgba(232, 204, 107, .4); border-radius: 3px; text-decoration: none; font-size: .95rem; }
-.footer__rating strong { font-family: var(--display); font-stretch: 75%; font-size: 1.25rem; color: var(--gold); margin-right: .25rem; }
+.footer__rating strong { font-family: var(--display); font-size: 1.25rem; color: var(--gold); margin-right: .25rem; }
 .site-footer address { font-style: normal; margin-bottom: .6rem; }
 .site-footer address span { display: block; }
 .footer__alt { color: rgba(245, 231, 211, .6); font-size: .95rem; }
@@ -310,7 +315,7 @@ textarea { resize: vertical; }
 .footer__notes li::before { content: ""; position: absolute; left: 0; top: .65em; width: .35rem; height: .35rem; background: var(--gold); border-radius: 50%; }
 .footer__notes .footer__adult { padding-left: 0; display: flex; gap: .6rem; align-items: flex-start; }
 .footer__notes .footer__adult::before { display: none; }
-.footer__badge { flex: none; display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1.5px solid var(--gold); border-radius: 50%; font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: .85rem; color: var(--gold); }
+.footer__badge { flex: none; display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1.5px solid var(--gold); border-radius: 50%; font-family: var(--display); font-weight: 700; font-size: .85rem; color: var(--gold); }
 .footer__legal { grid-column: 1 / -1; margin: 1rem 0 0 !important; padding-top: 1.5rem; border-top: 1px solid rgba(232, 204, 107, .14); font-size: var(--step--1); color: rgba(245, 231, 211, .6); }
 @media (max-width: 1000px) { .site-footer { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .site-footer { grid-template-columns: 1fr; } }
@@ -333,12 +338,12 @@ textarea { resize: vertical; }
 .menu { padding: clamp(3rem, 7vw, 5rem) var(--gutter) 4rem; max-width: 60rem; }
 .menu .section-title { color: var(--forest); font-size: var(--step-4); }
 .menu__intro p { max-width: var(--measure); }
-.menu__note { font-family: var(--display); font-stretch: 75%; font-size: 1.2rem; color: var(--wood); }
+.menu__note { font-family: var(--display); font-size: 1.2rem; color: var(--wood); }
 .menu__tabs {
   position: sticky; top: var(--header-h); z-index: 10;
   display: flex; gap: .5rem; flex-wrap: wrap; margin: 2rem 0 1rem; padding: .75rem 0;
   background: var(--cream); border-bottom: 1px solid rgba(10, 61, 42, .2);
-  font-family: var(--display); font-stretch: 75%; font-size: 1.15rem;
+  font-family: var(--display); font-size: 1.15rem;
 }
 .menu__tabs a { padding: .35rem .9rem; border: 1px solid var(--forest); border-radius: 999px; text-decoration: none; color: var(--forest); }
 .menu__tabs a:hover { background: var(--forest); color: var(--cream); }
@@ -349,8 +354,8 @@ textarea { resize: vertical; }
 .menu-item__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem .9rem; }
 .menu-item h3 { font-size: 1.6rem; font-weight: 700; color: var(--canopy); }
 .menu-item p { margin: .3rem 0 0; color: #3b4a40; max-width: var(--measure); }
-.menu-item__price { margin-left: auto; font-family: var(--display); font-stretch: 75%; font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.tag { display: inline-flex; align-items: center; gap: .3rem; font-family: var(--display); font-stretch: 75%; font-size: 1rem; color: var(--wood); }
+.menu-item__price { margin-left: auto; font-family: var(--display); font-size: 1.4rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+.tag { display: inline-flex; align-items: center; gap: .3rem; font-family: var(--display); font-size: 1rem; color: var(--wood); }
 .tag__icon { width: auto; height: 1rem; }
 .menu__outro { margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--forest); }
 .page--menu .btn { background: var(--forest); color: var(--gold); border-color: var(--forest); }
@@ -375,8 +380,14 @@ textarea { resize: vertical; }
 @media (max-width: 760px) {
   .action-bar { grid-template-columns: 3rem 1fr 1.35fr; }
   .action-bar--two { grid-template-columns: 3rem 1fr; }
+  /* Narrow buttons: tighter tracking so "ЗАБРОНИРОВАТЬ" fits a 375px phone. */
+  .action-bar .btn { padding-inline: .5rem; letter-spacing: .05em; font-size: 1rem; }
+  :lang(hy) .action-bar .btn { letter-spacing: 0; font-size: 1.05rem; }
   .btn--icon { padding: 0; }
   .btn--icon .icon { width: 1.3rem; height: 1.3rem; }
+}
+@media (max-width: 380px) {
+  .action-bar .btn { letter-spacing: .02em; font-size: .9rem; padding-inline: .35rem; }
 }
 
 /* ---------- tap targets: at least 44px for anything you press ---------- */
