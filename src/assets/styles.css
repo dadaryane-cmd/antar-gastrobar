@@ -12,9 +12,9 @@
   --wood-deep: #6b4f33;
   --ink-muted: #3b4a40;
 
-  /* EB Garamond echoes the Roman capitals of the logo; Noto Serif Armenian is its Armenian partner. */
-  --display: "EB Garamond", "Noto Serif Armenian", Garamond, Georgia, serif;
-  --body: "Literata", "Noto Serif Armenian", Georgia, serif;
+  /* EB Garamond echoes the Roman capitals of the logo. Armenian letters anywhere use Noto Sans Armenian. */
+  --display: "EB Garamond", "Noto Sans Armenian", Garamond, Georgia, serif;
+  --body: "Literata", "Noto Sans Armenian", Georgia, serif;
 
   /* Type scale on a 4:3 ratio from an 18px base. */
   --step--1: 0.875rem;
@@ -27,6 +27,13 @@
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --measure: 38rem;
   --header-h: 4rem;
+}
+
+/* Armenian text is set in Inter (Latin letters and figures) with Noto Sans Armenian (Armenian letters):
+   Inter has no Armenian alphabet, and Noto Sans Armenian is its closest plain-sans partner. */
+:lang(hy) {
+  --display: "Inter", "Noto Sans Armenian", system-ui, sans-serif;
+  --body: "Inter", "Noto Sans Armenian", system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -168,7 +175,7 @@ main > section > p, .forest__body { max-width: var(--measure); }
 .forest { background: var(--cream); }
 .forest__pun {
   font-family: var(--display); font-stretch: 80%; font-weight: 700;
-  font-size: clamp(2.6rem, 8vw, 6.5rem); line-height: 1; color: var(--cream);
+  font-size: clamp(2.2rem, 8vw, 6.5rem); line-height: 1; color: var(--cream);
   margin: 0 0 1rem; max-width: 14ch;
 }
 .page--home .forest .section-title { font-size: var(--step-1); }
@@ -213,9 +220,11 @@ figure { margin: 0; }
   .forest { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: 1fr repeat(4, auto) 1fr; column-gap: 5rem; align-items: start; }
   .forest > * { grid-column: 1; }
   .forest .section-title { grid-row: 2; }
-  .forest .forest__pun { grid-row: 3; }
+  /* "Հանդիպում ենք" is kept together (no break before ենք) and is ~7.3 times the font size wide:
+     sized so it always fits the text column. */
+  .forest .forest__pun { grid-row: 3; font-size: min(5.7vw, 5.1rem); }
   .forest .forest__translation { grid-row: 4; }
-  .forest .forest__body { grid-row: 5; margin: 0; }
+  .forest .forest__body { grid-row: 5; margin: 1rem 0 0; }
   .forest .forest__photo { grid-column: 2; grid-row: 1 / -1; margin: 0; max-height: none; }
   .reviews { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; }
   .reviews .section-title, .reviews__rating { grid-column: 1 / -1; }

@@ -124,7 +124,7 @@ const photo = (name, widths, ratio, alt, cls, sizes) => {
 
 // ---------- shared page chrome ----------
 const FONTS =
-  "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif+Armenian:wdth,wght@62.5..100,400..700&display=swap";
+  "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+Armenian:wdth,wght@62.5..100,400..700&display=swap";
 
 function head(lang, page, title, description) {
   const alternates = LANGS.map(
