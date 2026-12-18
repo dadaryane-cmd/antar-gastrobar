@@ -79,8 +79,9 @@ p { margin: 0 0 1em; }
   border-bottom: 1px solid rgba(232, 204, 107, .14);
   font-family: var(--display); font-stretch: 75%;
 }
-.brand { display: flex; align-items: center; gap: .55rem; color: var(--gold); text-decoration: none; font-weight: 800; font-size: 1.5rem; text-transform: uppercase; letter-spacing: .04em; }
-.brand .emblem { width: 1.9rem; height: 1.9rem; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+.brand__mark { height: 2.2rem; width: auto; }
+.brand__name { height: 1rem; width: auto; }
 .site-nav { display: flex; gap: 1.5rem; margin-left: auto; font-size: 1.15rem; font-weight: 500; }
 .site-nav a { text-decoration: none; color: var(--cream); }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--gold); }
@@ -97,8 +98,8 @@ p { margin: 0 0 1em; }
   .header-call { padding: .5rem; }
 }
 
-/* ---------- hero: the wordmark walks into the forest ---------- */
-.hero { position: relative; background: var(--canopy); overflow: hidden; }
+/* ---------- hero: the logo stands above the forest ---------- */
+.hero { position: relative; background: var(--canopy); overflow: hidden; padding: 0; }
 .hero__stage {
   position: relative;
   min-height: min(78svh, 46rem);
@@ -107,29 +108,18 @@ p { margin: 0 0 1em; }
     radial-gradient(ellipse 60% 55% at 50% 62%, rgba(232, 204, 107, .14), transparent 70%),
     radial-gradient(ellipse 90% 70% at 50% 100%, var(--undergrowth), var(--canopy) 70%);
 }
-.hero__mark {
-  position: relative; z-index: 1;
-  display: flex; flex-direction: column; align-items: center;
-  margin-top: -6vh;
-  color: var(--gold); text-transform: uppercase; text-align: center;
-  text-shadow: 0 0 40px rgba(232, 204, 107, .15);
-}
-.hero__antar {
-  font-size: clamp(6rem, 27vw, 24rem); font-weight: 800; line-height: .8; letter-spacing: .02em;
-}
-/* "Gastrobar" sits above the trees; the forest grows over the foot of "ANTAR". */
-.hero__gastro {
-  order: -1;
-  font-size: clamp(1.2rem, 3.4vw, 3rem); font-weight: 500; letter-spacing: .5em; margin-right: -.5em; line-height: 1.6;
-}
-.hero__forest { position: absolute; inset: auto 0 0 0; width: 100%; height: 46%; z-index: 2; }
+.hero__mark { position: relative; z-index: 3; margin: 2rem 0 calc(17.5vw - 1rem); line-height: 0; }
+/* The logo is shown whole and never overlapped: the drawn forest stays below it. */
+.hero__logo { width: clamp(15rem, 36vw, 30rem); height: auto; filter: drop-shadow(0 0 32px rgba(232, 204, 107, .12)); }
+/* Full-width strip at its natural proportions (viewBox 2400x420), so the treetops are never cropped. */
+.hero__forest { position: absolute; inset: auto 0 0 0; width: 100%; height: auto; z-index: 2; }
 .forest__back { fill: #0b3a27; }
 .forest__front { fill: var(--canopy); }
 
 .hero__floor {
   position: relative; z-index: 3;
   display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end;
-  padding: 0 var(--gutter) clamp(3rem, 7vw, 5rem);
+  padding: clamp(1.25rem, 2.5vw, 2.5rem) var(--gutter) clamp(3rem, 7vw, 5rem);
   margin-top: -1px;
 }
 .hero__slogan { font-family: var(--display); font-stretch: 75%; font-weight: 700; font-size: clamp(2rem, 2.6vw + 1rem, 3.25rem); line-height: 1.05; color: var(--gold); margin-bottom: 1rem; max-width: 16ch; }
@@ -152,13 +142,12 @@ p { margin: 0 0 1em; }
   .hero__now a { display: inline-block; padding: .55rem 0; text-decoration: none; color: rgba(245, 231, 211, .85); }
   .hero__facts { display: none; }
   .hero__floor { padding-bottom: 3rem; }
-  .hero__mark { margin-top: 0; }
-  .hero__antar { font-size: 31vw; }
-  .hero__forest { height: 40%; }
+  .hero__mark { margin: 1.5rem 0 calc(17.5vw + .5rem); }
+  .hero__logo { width: min(64vw, 17rem); }
   .hero__floor { grid-template-columns: 1fr; }
 }
 
-/* One orchestrated moment on load: the wordmark rises from behind the trees. */
+/* One orchestrated moment on load: the logo rises out of the dusk. */
 @media (prefers-reduced-motion: no-preference) {
   .hero__mark { animation: rise 1.4s cubic-bezier(.2, .7, .2, 1) both; }
   .hero__stage { animation: dusk 1.8s ease-out both; }
@@ -292,8 +281,7 @@ textarea { resize: vertical; }
 .site-footer a { color: var(--cream); }
 .site-footer a:hover { color: var(--gold); }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
-.footer__brand .emblem { width: 3rem; height: 3rem; color: var(--gold); margin-bottom: .75rem; }
-.footer__name { font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 1.6rem; color: var(--gold); text-transform: uppercase; letter-spacing: .03em; }
+.footer__logo { width: 11rem; height: auto; margin-bottom: 1.25rem; }
 .footer__rating a { display: inline-block; margin-top: .4rem; padding: .4rem .75rem; border: 1px solid rgba(232, 204, 107, .4); border-radius: 3px; text-decoration: none; font-size: .95rem; }
 .footer__rating strong { font-family: var(--display); font-stretch: 75%; font-size: 1.25rem; color: var(--gold); margin-right: .25rem; }
 .site-footer address { font-style: normal; margin-bottom: .6rem; }
@@ -349,7 +337,7 @@ textarea { resize: vertical; }
 .menu-item p { margin: .3rem 0 0; color: #3b4a40; max-width: var(--measure); }
 .menu-item__price { margin-left: auto; font-family: var(--display); font-stretch: 75%; font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .tag { display: inline-flex; align-items: center; gap: .3rem; font-family: var(--display); font-stretch: 75%; font-size: 1rem; color: var(--wood); }
-.tag__icon { width: 1.1rem; height: 1.1rem; }
+.tag__icon { width: auto; height: 1rem; }
 .menu__outro { margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--forest); }
 .page--menu .btn { background: var(--forest); color: var(--gold); border-color: var(--forest); }
 .page--menu .btn:hover { background: var(--canopy); }
@@ -358,7 +346,7 @@ textarea { resize: vertical; }
 /* ---------- 404 and language picker ---------- */
 .page--nf { min-height: 100svh; background: radial-gradient(ellipse at 50% 30%, var(--undergrowth), var(--canopy) 70%); }
 .nf { max-width: 40rem; margin: 0 auto; padding: 5rem var(--gutter); }
-.nf__emblem { width: 4.5rem; height: 4.5rem; color: var(--gold); margin-bottom: 2rem; }
+.nf__logo { width: 14rem; height: auto; margin-bottom: 2rem; }
 .nf h1 { font-size: var(--step-3); color: var(--gold); text-transform: uppercase; margin-bottom: 1.5rem; }
 .nf h2 { font-size: var(--step-2); color: var(--gold); margin-bottom: .5rem; }
 .nf__block { margin-bottom: 2.5rem; }

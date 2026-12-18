@@ -54,7 +54,7 @@ The site uses the best public information available in December 2026. These item
 2. **WhatsApp number.** The site assumes it's the same as the phone, +374 44 877 377.
 3. **Hours and breakfast.** The site says every day 12:00–00:00 and lists breakfast, as Instagram does. Check whether breakfast starts earlier.
 4. **Full menu and prices.** `menu.json` lists only dishes the bar has shown in public posts, with no prices.
-5. **Logo files.** The emblem in the header and favicon is a redrawn stand-in for the tree-in-an-arch mark, and the colours are estimated from Instagram. Replace them with the owner's vector logo and exact colours.
+5. **Logo source file.** The logo (three trees, ANTAR, GASTROBAR) is traced from the owner's 1080 px PNG in `src/brand/` by `scripts/trace-logo.py`, which writes the SVGs, the iPhone icon and the 512 px PNG into `src/assets/brand/`. If the designer has the original vector file (AI, EPS, PDF or SVG) and the exact gold, use those instead. Run `python3 scripts/trace-logo.py` (needs Pillow and potrace) after replacing the PNG.
 6. **Photos.** The site has no photographs yet. Ask for full-size interior, entrance, food and cocktail photos (or a shoot) and add them to the home and menu pages.
 7. **Reviews.** The two quotes are public Yandex Maps reviews. Get the bar's OK before featuring them, and update the 4.7 / 12 ratings figure as it changes.
 8. **Domain.** `siteUrl` is a placeholder (`https://antargastrobar.am`). Register the real domain and set it, because canonical links, the sitemap and structured data use it.

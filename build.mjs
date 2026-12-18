@@ -85,7 +85,7 @@ function pine(x, baseY, h, w) {
 }
 
 function forestSvg() {
-  const W = 1600, H = 420;
+  const W = 2400, H = 420;
   const rand = rng(36);
   const layer = (count, minH, maxH, cls) => {
     let polys = "";
@@ -96,19 +96,18 @@ function forestSvg() {
     }
     return `<g class="${cls}">${polys}</g>`;
   };
-  return `<svg class="hero__forest" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-${layer(26, 150, 300, "forest__back")}
-${layer(17, 210, 410, "forest__front")}
+  return `<svg class="hero__forest" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">
+${layer(39, 150, 300, "forest__back")}
+${layer(26, 210, 410, "forest__front")}
 </svg>`;
 }
 
-// The tree-in-an-arch emblem, redrawn from the bar's Instagram mark. Replace with the owner's vector logo.
-const emblem = (cls = "emblem") => `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-<path d="M5 30V15a11 11 0 0 1 22 0v15" fill="none" stroke="currentColor" stroke-width="2"/>
-<polygon fill="currentColor" points="16,8 20.5,17 18.3,17 22,24 17,24 17,28 15,28 15,24 10,24 13.7,17 11.5,17"/>
-<polygon fill="currentColor" opacity=".7" points="9.5,15 12,20 11,20 13,25 10,25 10,28 9,28 9,25 6,25 8,20 7,20"/>
-<polygon fill="currentColor" opacity=".7" points="22.5,15 25,20 24,20 26,25 23,25 23,28 22,28 22,25 19,25 21,20 20,20"/>
-</svg>`;
+// The owner's logo, traced to vector by scripts/trace-logo.py into src/assets/brand/.
+// `pre` is the path from the page to /assets/ ("../assets/" on language pages).
+const logo = (pre, file, cls, alt = "") => {
+  const box = { logo: [882, 680], mark: [446, 352], name: [882, 186] }[file.split("-")[0]];
+  return `<img class="${cls}" src="${pre}brand/${file}.svg" alt="${esc(alt)}" width="${box[0]}" height="${box[1]}">`;
+};
 
 const icon = {
   phone: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>`,
@@ -144,6 +143,7 @@ ${alternates}
 <meta property="og:image" content="${base}/assets/og.png">
 <meta property="og:locale" content="${{ ru: "ru_RU", en: "en_US", hy: "hy_AM" }[lang]}">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
@@ -163,7 +163,7 @@ function header(lang, page) {
   const anchor = (id) => (page === "home" ? `#${id}` : `${home}#${id}`);
   return `<a class="skip" href="#main">${esc(s.nav.skip)}</a>
 <header class="site-header">
-  <a class="brand" href="${home}" aria-label="${esc(site.name)}, ${esc(s.nav.home)}">${emblem()}<span>Antar</span></a>
+  <a class="brand" href="${home}" aria-label="${esc(site.name)}, ${esc(s.nav.home)}">${logo("../assets/", "mark-gold", "brand__mark")}${logo("../assets/", "name-gold", "brand__name")}</a>
   <nav class="site-nav" aria-label="Main">
     <a href="${link(lang, "menu")}"${page === "menu" ? ' aria-current="page"' : ""}>${esc(s.nav.menu)}</a>
     <a href="${anchor("book")}">${esc(s.nav.book)}</a>
@@ -184,8 +184,7 @@ function footer(lang, page = "home") {
     ? `<li>${esc(fill(f.payments, { list: site.paymentAccepted.join(", ") }))}</li>` : "";
   return `<footer class="site-footer">
   <div class="footer__col footer__brand">
-    ${emblem()}
-    <p class="footer__name">Antar Gastrobar</p>
+    ${logo("../assets/", "logo-gold", "footer__logo", "Antar Gastrobar")}
     <p>${esc(f.tagline)}</p>
     <p class="footer__rating"><a href="${site.links.yandex}reviews/" rel="noopener"><strong>${site.rating.value}</strong> ${esc(fill(f.rating, { value: "", source: yandexName, count: site.rating.count }).replace(/^\s+/, ""))}</a></p>
   </div>
@@ -237,7 +236,7 @@ function jsonLd(lang) {
     url: `${base}${pagePath(lang, "home")}`,
     telephone: site.phone,
     image: `${base}/assets/og.png`,
-    logo: `${base}/assets/favicon.svg`,
+    logo: `${base}/assets/brand/logo-512.png`,
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street[lang],
@@ -297,7 +296,7 @@ ${header(lang, "home")}
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__stage">
-      <h1 id="hero-title" class="hero__mark"><span class="hero__antar">Antar</span> <span class="hero__gastro">Gastrobar</span></h1>
+      <h1 id="hero-title" class="hero__mark">${logo("../assets/", "logo-gold", "hero__logo", "Antar Gastrobar")}</h1>
       ${forestSvg()}
     </div>
     <div class="hero__floor">
@@ -391,7 +390,7 @@ function menuPage(lang) {
     <h2 id="m-${sec.id}">${esc(sec.title[lang])}</h2>
     <ul class="menu-list">
       ${sec.items.map((it) => `<li class="menu-item${it.signature ? " menu-item--signature" : ""}">
-        <div class="menu-item__head"><h3>${esc(it.name[lang])}</h3>${it.signature ? `<span class="tag">${emblem("tag__icon")}${esc(s.menuPage.signature)}</span>` : ""}${typeof it.price === "number" ? `<span class="menu-item__price">${fmtPrice(it.price, s.menuPage.currency)}</span>` : ""}</div>
+        <div class="menu-item__head"><h3>${esc(it.name[lang])}</h3>${it.signature ? `<span class="tag">${logo("../assets/", "mark-forest", "tag__icon")}${esc(s.menuPage.signature)}</span>` : ""}${typeof it.price === "number" ? `<span class="menu-item__price">${fmtPrice(it.price, s.menuPage.currency)}</span>` : ""}</div>
         ${it.desc?.[lang] ? `<p>${esc(it.desc[lang])}</p>` : ""}
       </li>`).join("\n      ")}
     </ul>
@@ -436,7 +435,7 @@ function notFoundPage() {
 </head>
 <body class="page page--nf">
 <main id="main" class="nf">
-  ${emblem("nf__emblem")}
+  ${logo(`${BASE_PATH}/assets/`, "logo-gold", "nf__logo", "Antar Gastrobar")}
   ${blocks}
 </main>
 </body>
@@ -473,8 +472,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${base}/${l}/">`
 </head>
 <body class="page page--nf">
 <main class="nf">
-  ${emblem("nf__emblem")}
-  <h1>Antar Gastrobar</h1>
+  <h1>${logo("assets/", "logo-gold", "nf__logo", "Antar Gastrobar")}</h1>
   <p>${LANGS.map((l) => `<a class="text-link" href="${l}/index.html" hreflang="${l}" lang="${l}">${t[l].langName}</a>`).join(" ")}</p>
 </main>
 </body>
@@ -501,9 +499,14 @@ ${urls.join("\n")}
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "assets"), { recursive: true });
 cpSync(join(root, "src/assets"), join(out, "assets"), { recursive: true });
-writeFileSync(join(out, "assets/favicon.svg"),
-  emblem().replace('class="emblem"', 'xmlns="http://www.w3.org/2000/svg"').replace(/currentColor/g, "#E8CC6B")
-    .replace("<path", '<rect width="32" height="32" rx="6" fill="#0A3D2A"/><path'));
+// Favicon: the three trees, gold on the logo's green, on a rounded square.
+{
+  const mark = readFileSync(join(root, "src/assets/brand/mark-gold.svg"), "utf8");
+  const paths = mark.slice(mark.indexOf("<path"), mark.lastIndexOf("</svg>"));
+  writeFileSync(join(out, "assets/favicon.svg"),
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#092517"/>` +
+    `<svg x="6" y="9" width="52" height="46" viewBox="318 160 446 352" fill="#E8CC6B">${paths}</svg></svg>\n`);
+}
 for (const l of LANGS) {
   mkdirSync(join(out, l), { recursive: true });
   writeFileSync(join(out, l, "index.html"), homePage(l));
