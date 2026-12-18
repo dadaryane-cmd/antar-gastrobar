@@ -116,6 +116,12 @@ const icon = {
   insta: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.1 16 2c-1.6-.1-6.4-.1-8 0-1.6.1-3 .4-4.2 1.6S2.1 6.4 2 8c-.1 1.6-.1 6.4 0 8 .1 1.6.4 3 1.6 4.2S6.4 21.9 8 22c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2.1 9.8a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.3-.4-5.8s-.1-4.6.4-5.9a3.3 3.3 0 0 1 1.9-1.9c1.3-.5 4.3-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.3.4 5.9s.1 4.5-.4 5.8z"/></svg>`,
 };
 
+// Interior photos from the owner, in two widths each (src/assets/photos/).
+const photo = (name, widths, ratio, alt, cls, sizes) => {
+  const [small, large] = widths;
+  return `<img class="${cls}" src="../assets/photos/${name}-${small}.webp" srcset="../assets/photos/${name}-${small}.webp ${small}w, ../assets/photos/${name}-${large}.webp ${large}w" sizes="${sizes}" width="${large}" height="${Math.round(large * ratio)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+};
+
 // ---------- shared page chrome ----------
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Sans+Armenian:wdth,wght@62.5..100,500..800&family=Noto+Serif+Armenian:wght@400;600&display=swap";
@@ -321,11 +327,13 @@ ${header(lang, "home")}
     <h2 id="forest-title" class="section-title">${esc(s.forest.title)}</h2>
     <p class="forest__pun" lang="hy">${esc(s.forest.pun)}</p>
     ${s.forest.translation ? `<p class="forest__translation">${esc(s.forest.translation)}</p>` : ""}
+    <figure class="forest__photo">${photo("bar-counter", [640, 1078], 1410 / 1078, s.photos.counter, "photo", "(min-width: 1000px) 40vw, 100vw")}</figure>
     <p class="forest__body">${esc(s.forest.body)}</p>
   </section>
 
   <section class="offer" aria-labelledby="offer-title">
     <h2 id="offer-title" class="section-title">${esc(s.offer.title)}</h2>
+    <figure class="offer__photo">${photo("back-bar", [700, 1308], 1126 / 1308, s.photos.backBar, "photo", "100vw")}</figure>
     <div class="offer__grid">
       ${["bar", "kitchen", "day"].map((k) => `<div class="offer__item"><h3>${esc(s.offer[k].title)}</h3><p>${esc(s.offer[k].body)}</p></div>`).join("\n      ")}
     </div>
