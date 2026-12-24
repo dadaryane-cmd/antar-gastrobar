@@ -12,28 +12,22 @@
   --wood-deep: #6b4f33;
   --ink-muted: #3b4a40;
 
-  /* EB Garamond echoes the Roman capitals of the logo. Armenian letters anywhere use Noto Sans Armenian. */
-  --display: "EB Garamond", "Noto Sans Armenian", Garamond, Georgia, serif;
-  --body: "Literata", "Noto Sans Armenian", Georgia, serif;
+  /* One family for the whole site: Inter. It has no Armenian alphabet, so Armenian letters
+     fall through to Noto Sans Armenian, its closest plain-sans partner. */
+  --display: "Inter", "Noto Sans Armenian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Inter", "Noto Sans Armenian", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Type scale on a 4:3 ratio from an 18px base. */
   --step--1: 0.875rem;
   --step-0: 1.125rem;
   --step-1: 1.5rem;
   --step-2: 2rem;
-  --step-3: clamp(2.25rem, 4vw + 1rem, 3.5rem);
+  --step-3: clamp(1.9rem, 3vw + 1rem, 3.25rem);
   --step-4: clamp(2.75rem, 6vw + 1rem, 5rem);
 
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --measure: 38rem;
   --header-h: 4rem;
-}
-
-/* Armenian text is set in Inter (Latin letters and figures) with Noto Sans Armenian (Armenian letters):
-   Inter has no Armenian alphabet, and Noto Sans Armenian is its closest plain-sans partner. */
-:lang(hy) {
-  --display: "Inter", "Noto Sans Armenian", system-ui, sans-serif;
-  --body: "Inter", "Noto Sans Armenian", system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -51,8 +45,8 @@ img, svg, iframe { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { color: var(--gold); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
-h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; margin: 0; }
-/* Garamond defaults to old-style figures; phone numbers, hours and prices read better lining. */
+h1, h2, h3 { font-family: var(--display); font-weight: 650; line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+/* Lining figures for phone numbers, hours and prices. */
 html { font-variant-numeric: lining-nums; }
 p { margin: 0 0 1em; }
 .icon { width: 1.1em; height: 1.1em; flex: none; }
@@ -134,7 +128,7 @@ p { margin: 0 0 1em; }
   padding: clamp(1.25rem, 2.5vw, 2.5rem) var(--gutter) clamp(3rem, 7vw, 5rem);
   margin-top: -1px;
 }
-.hero__slogan { font-family: var(--display); font-weight: 600; font-size: clamp(2.2rem, 2.8vw + 1rem, 3.6rem); line-height: 1.05; color: var(--gold); margin-bottom: 1rem; max-width: 17ch; }
+.hero__slogan { font-family: var(--display); font-weight: 650; font-size: clamp(2.2rem, 2.8vw + 1rem, 3.6rem); line-height: 1.05; letter-spacing: -0.025em; color: var(--gold); margin-bottom: 1rem; max-width: 17ch; }
 .hero__now { display: none; }
 .hero__lede { font-size: clamp(1.15rem, 1vw + .9rem, 1.4rem); max-width: 32rem; line-height: 1.5; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
@@ -397,6 +391,8 @@ textarea { resize: vertical; }
 }
 @media (max-width: 380px) {
   .action-bar .btn { letter-spacing: .02em; font-size: .9rem; padding-inline: .35rem; }
+  /* Smallest phones: the three trees alone, so the language switcher has room. */
+  .brand__name { display: none; }
 }
 
 /* ---------- tap targets: at least 44px for anything you press ---------- */
